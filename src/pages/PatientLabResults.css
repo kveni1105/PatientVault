@@ -1,0 +1,244 @@
+
+html,
+body,
+.patient-lab-results {
+  background-color: #ecebf7;
+  margin: 0;
+  min-height: 100vh;
+}
+
+.patient-content {
+  max-width: 1600px;   /* increase from default */
+  margin: 0 auto;     /* keep centered */
+  padding: 32px 40px; /* reduce side squeeze */
+}
+
+
+/* Trend Analysis Section */
+.trend-analysis-section {
+  margin-bottom: 40px;
+}
+
+.trend-analysis-title {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #333333;
+  margin: 0 0 32px;
+  line-height: 1.2;
+}
+
+.trend-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  
+}
+.trend-chart-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 20px 24px;
+  
+  transform: translateY(-6px);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.18);
+}
+.trend-charts-card:hover{
+ transform: translateY(-6px);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.18);}
+
+.chart-title {
+  font-family: 'inter',sans-serif;
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #333333;
+  margin: 0 0 4px;
+  line-height: 1.2;
+}
+
+.chart-target {
+  font-family: 'playfair display',serif;
+  font-size: 0.9em;
+  font-weight: 400;
+  color: #5b4bb7;
+  margin: 0 0 20px;
+  line-height: 1.2;
+}
+
+.chart-wrapper {
+  width: 100%;
+  height: 200px;
+  margin-top: 20px;
+}
+
+.trend-chart-svg {
+  width: 100%;
+  height: 100%;
+}
+.trend-chart-card {
+  padding: 28px 32px;
+}
+.chart-placeholder {
+  text-align: center;
+  padding: 40px 20px;
+  color: #5b4bb7;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9em;
+  font-weight: 400;
+}
+
+.lab-results-section {
+  margin-top: 40px;
+}
+
+
+.lab-results-title {
+  font-family:'playfair display',serif;
+    font-size: 1.5em;
+    text-align: left;
+  font-weight: 700;
+  color: #333333;
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+.lab-results-subtitle {
+  font-family: 'Inter', sans-serif;
+  text-align: left;
+  font-size: 0.9em;
+  font-weight: 400;
+  color: #333333;
+  margin: 0 0 32px;
+  line-height: 1.2;
+}
+
+.lab-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lab-result-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 24px;
+   box-shadow: 0 2px 8px rgba(128, 38, 185, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.lab-result-card :hover{
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(124, 111, 168, 0.15);
+  
+}
+
+.lab-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.lab-type-badge{
+  padding: 6px 15px;
+  background: #47efbd;
+  color: #232925;
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.lab-result-name {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #333333;
+  margin: 0 0 4px;
+  line-height: 1.2;
+}
+
+.lab-result-date {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: #6C757D;
+  line-height: 1.2;
+}
+
+.lab-result-status-badge {
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.8em;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.lab-result-status-badge.final {
+  background: #E8F5E9;
+  color: #52C41A;
+}
+
+.lab-result-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.lab-test-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #F8F8F8;
+  border-radius: 8px;
+}
+
+.test-name {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: #333333;
+  line-height: 1.2;
+}
+
+.test-result {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: #6C757D;
+  line-height: 1.2;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6C757D;
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.9em;
+  font-weight: 400;
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 1em;
+  font-weight: 400;
+  color: #6C757D;
+}
+
+@media (max-width: 768px) {
+  .patient-content {
+    padding: 24px;
+  }
+  @media (max-width: 1024px) {
+  .trend-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+}

@@ -1,0 +1,311 @@
+/* ================================
+   BASE PAGE
+================================ */
+.doctor-dashboards {
+  background-color: #ecebf7;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ================================
+   HEADER
+================================ */
+.dashboard-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* --- Header Top --- */
+.header-top {
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-icon {
+  width: 44px;
+  height: 44px;
+  background: #8b79c8;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.headerr-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.headerr-subtitle {
+  font-family: 'Georgia', serif;
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+/* --- Header Right --- */
+.signout-btnn {
+  padding: 8px 18px;
+  background-color: #7c6fa8;
+  color: #ffffff;
+  border-radius: 8px;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.signout-btnn:hover {
+  background-color: #6a5aa0;
+}
+
+/* --- Header Bottom --- */
+.header-bottom {
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fafafa;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* ================================
+   USER INFO
+================================ */
+.userr-avatar {
+  width: 40px;
+  height: 40px;
+  background: #e3e1ed;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.user-details {
+  flex: 1;
+}
+
+.userr-name {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.user-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.specialty-bad {
+  background: #f1eef9;
+  color: #8771cd;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+.userr-email {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* ================================
+   BACK BUTTON
+================================ */
+.back-dash {
+  margin: 16px 40px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #7c6fa8;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* ================================
+   MAIN CONTENT
+================================ */
+.dashboard-content {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 32px 40px 80px;
+}
+
+/* ================================
+   WELCOME SECTION
+================================ */
+.welcome-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+.welcome-subtitle {
+  font-size: 1rem;
+  color: #6b7280;
+}
+
+/* ================================
+   DASHBOARD GRID
+================================ */
+.doctor-dashboard-cards {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+
+/* ================================
+   CARD BASE
+================================ */
+.dashboard-card {
+  position: relative;
+  height: 350px;
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.18);
+}
+
+/* --- Background --- */
+.card-background {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+/* --- Overlay --- */
+.schedule-card .card-overlay {
+  background: rgba(177, 168, 214, 0.6);
+}
+
+.patients-card .card-overlay {
+  background: rgba(143, 134, 191, 0.8);
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+/* ================================
+   CARD ICON
+================================ */
+.card-icon-wrapper {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0e0c0c;
+  font-size: 28px;
+  z-index: 3;
+}
+
+/* ================================
+   CARD CONTENT
+================================ */
+.card-content {
+  position: relative;
+  z-index: 1;
+  padding: 9px 3px 3px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.card-titlee {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  margin-top: 100px;
+  margin-bottom: 0;
+}
+
+.card-description {
+  font-size: 1rem;
+  color:black;
+}
+
+.card-button {
+  display: inline-block;
+  padding: 12px 30px;
+  
+  background: rgba(219, 189, 245, 0);
+  border-radius: 10px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2e2121;
+}
+
+/* ================================
+   CARD FOOTER
+================================ */
+.card-footer {
+  padding: 14px;
+  background: rgba(61, 67, 80, 0.35);
+  font-size: 0.85rem;
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ================================
+   MOBILE
+================================ */
+@media (max-width: 900px) {
+  .doctor-dashboard-cards {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .dashboard-content {
+    padding: 24px;
+  }
+
+  .welcome-title {
+    font-size: 1.8rem;
+  }
+
+  .header-top,
+  .header-bottom {
+    padding: 16px 24px;
+  }
+
+  .back-dash {
+    margin-left: 24px;
+  }
+}

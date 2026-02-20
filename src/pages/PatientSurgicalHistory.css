@@ -1,0 +1,123 @@
+.patient-surgical-history {
+  min-height: 100vh;
+}
+html,
+body,
+.patient-surgical-history {
+  background-color: #ecebf7;
+  margin: 0;
+  min-height: 100vh;
+}
+.surgery-card{
+  background: #fdfdfd;
+  border-radius: 12px;
+  height:130px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(128, 38, 185, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.surgery-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(124, 111, 168, 0.15);
+  border:1px solid #928be2;
+}
+
+.surgery-doctor{
+  font-family:'playfair display',serif;
+  font-size: 1rem;
+  line-height: 0.9;
+  
+}
+.section-main-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 8px;
+}
+
+
+.surgeries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.surgery-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  position: relative;
+  transition: all 0.2s;
+  background: #fdfdfd;
+  border-radius: 12px;
+  height:130px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(128, 38, 185, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.surgery-date-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 6px 14px;
+  background: rgb(213, 33, 33,0.8);
+  color: white;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.surgery-content {
+  flex: 1;
+}
+
+.surgery-title {
+  font-family:'inter',sans-serif;
+  
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 12px;
+}
+
+.surgery-details {
+  font-family: 'playfair display',serif;
+  display: flex;
+  gap: 8px;
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.surgery-doctor {
+  font-weight: 500;
+}
+
+.surgery-facility {
+  font-family: 'playfair display',serif;
+  color: #2c2399;
+  
+}
+
+.surgery-notes {
+  font-family: 'playfair display',serif;
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin: 8px 0 0;
+  line-height: 1;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #9ca3af;
+  font-size: 1.1rem;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6b7280;
+  font-size: 1.1rem;
+}

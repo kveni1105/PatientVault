@@ -1,0 +1,48 @@
+$bg-main: #ecebf7;
+$card-bg: #faf9ff;
+$white: #ffffff;
+
+$primary: #7c6fa8;
+$primary-light: #dcd7f5;
+
+$text-dark: #1f2937;
+$text-muted: #6b7280;
+
+$border-purple: #a88eeb;
+
+$radius-md: 8px;
+$radius-lg: 16px;
+$radius-xl: 20px;
+
+$shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+$transition: 0.2s ease;
+.nurse-patients-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, $bg-start 0%, $bg-end 100%);
+}
+
+.nurse-patients-content {
+  padding: $padding-desktop;
+  max-width: $max-width;
+  margin: 0 auto;
+}
+
+/* ================================ */
+/* 📱 RESPONSIVE */
+/* ================================ */
+
+@media (max-width: 1024px) {
+  .patients-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .patients-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nurse-patients-content {
+    padding: $padding-mobile;
+  }
+}

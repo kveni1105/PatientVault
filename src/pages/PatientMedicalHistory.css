@@ -1,0 +1,185 @@
+/* ===== MEDICAL HISTORY GRID (like role-grid) ===== */
+html,
+body,
+.patient-medical-history {
+  background-color: #ecebf7;
+  margin: 0;
+  min-height: 100vh;
+}
+
+.history-cards-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.patient-content{
+ background-color:#ecebf7;
+}
+/* ===== CARD BASE (like role-card) ===== */
+.history-card {
+  height: 230px;
+  margin-top:20px;
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: #2f2f3a;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.history-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.15);
+}
+
+/* REMOVE IMAGE EFFECTS */
+.history-card-bg,
+.history-card-overlay {
+  display: none;
+}
+
+/* ===== ICON (like role-icon) ===== */
+.history-card-icon {
+  font-size: 26px;
+  color: #4b4376;
+}
+
+/* ===== CONTENT ===== */
+.history-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ===== HEALTH OVERVIEW SECTION ===== */
+.health-overview {
+  max-width: 1200px;
+  margin: 60px auto 0;
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1fr;
+  gap: 24px;
+}
+
+/* CARD */
+.overview-card {
+  background: #E6E3F2;
+  border-radius: 20px;
+  padding: 22px;
+  color: #2f2f3a;
+}
+
+.overview-card h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.overview-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.overview-card li {
+  font-size: 0.9rem;
+  padding: 6px 0;
+  color: #444;
+}
+
+/* HIGHLIGHT CARD */
+.overview-card.highlight {
+  background: #8F86BF;
+  color: #fff;
+}
+
+.overview-card.highlight button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  background: #fff;
+  color: #5b4bb7;
+  cursor: pointer;
+}
+
+.overview-card.highlight button:hover {
+  background: #f3f2ff;
+}
+
+.history-card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.history-card-description {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #444;
+}
+
+.history-card-count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+.history-card-cta {
+  align-self: flex-end;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #5b4bb7;
+}
+
+/* ===== COLORS (same palette as roles) ===== */
+.medical-visits {
+  background: rgb(230, 227, 242,0.8);
+}
+
+.lab-results {
+  background: #C3BDE3;
+}
+
+.immunizations {
+  background: #B1A8D6;
+}
+
+.surgical-history {
+  background: #8F86BF;
+  color: #fff;
+}
+
+.surgical-history .history-card-description,
+.surgical-history .history-card-count {
+  color: #f0f0f5;
+}
+
+.surgical-history .history-card-cta {
+  color: #ffffff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .history-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .history-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+@media (max-width: 900px) {
+  .health-overview {
+    grid-template-columns: 1fr;
+  }
+}

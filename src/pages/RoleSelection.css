@@ -1,0 +1,168 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #ecebf7;
+  font-family: "Inter", sans-serif;
+}
+
+  .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #7C6FA8;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+/* PAGE */
+.role-page {
+  height: 100vh;
+  padding: 36px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* HERO */
+.heroo {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.heroo-title {
+  font-size: 3.8rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.heroo-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.heroo-description {
+  font-size: 1.05rem;
+  max-width: 420px;
+}
+
+.heroo-helper {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.heroo-features {
+  display: flex;
+  gap: 18px;
+  font-size: 0.9rem;
+}
+
+/* SECTION TITLE */
+.section-headerr {
+ 
+  max-width: 1200px;
+  margin: 6px auto 0;
+}
+
+.section-headerr h2 {
+   margin-top: 70px;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* GRID */
+.role-gridd {
+  max-width: 1200px;
+  margin: 0 auto;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  justify-content: center; 
+}
+
+/* CARD */
+.rolee-card {
+  height: 230px;
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rolee-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.15);
+}
+
+.rolee-icon {
+  font-size: 26px;
+}
+
+.rolee-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.rolee-card p {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.role-linkk {
+  align-self: flex-end;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* COLORS */
+.green { background: #E6E3F2; }
+.black { background: #C3BDE3; }
+.purple { background: #B1A8D6; }
+.yellow { background: #8F86BF; }
+.dark { background: #6B6298;  }
+
+
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  body {
+    overflow-y: auto;
+  }
+
+  .role-gridd{
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .heroo {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .heroo-title {
+    font-size: 2.6rem;
+  }
+
+  .heroo-features {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .role-gridd {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

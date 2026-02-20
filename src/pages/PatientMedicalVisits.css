@@ -1,0 +1,106 @@
+html,
+body,
+.patient-medical-visits {
+  background-color: #ecebf7;
+  margin: 0;
+  min-height: 100vh;
+}
+
+
+.patient-medical-visits {
+  min-height: 100vh;
+}
+
+.patient-content {
+  padding: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.visits-section {
+  margin-top: 20px;
+}
+.visit-card {
+  background: #fdfdfd;
+  border-radius: 12px;
+  height:125px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(128, 38, 185, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.visit-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(124, 111, 168, 0.15);
+  border:1px solid #928be2;
+}
+
+.visit-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.visit-type-badge {
+  padding: 6px 10px;
+  background: #eff4fc;
+  color: #4e2192;
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.visit-date-badge {
+  padding: 6px 10px;
+  background: #eff4fc;
+  color: #4e2192;
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.visit-description {
+  font-family: 'Inter', sans-serif;
+   font-weight: 500;
+  font-size: 0.9rem;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+.visit-doctor {
+  font-family:'playfair display',serif;
+  font-size: 0.9rem;
+  color: #2c2399;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6b7280;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(124, 111, 168, 0.1);
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  color: #6b7280;
+}
+
+@media (max-width: 768px) {
+  .patient-content {
+    padding: 24px;
+  }
+
+  .navigation-links {
+    flex-direction: column;
+  }
+}

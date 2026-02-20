@@ -1,0 +1,96 @@
+export const doctorData = {
+  priya: {
+    name: 'Dr. Priya',
+    fullName: 'Dr. Priya Sharma',
+    email: 'doctorpriya@gmail.com',
+    specialty: 'Internal Medicine',
+    initials: 'PS',
+  },
+  dharathi: {
+    name: 'Dr. Dharathi',
+    fullName: 'Dr. Dharathi Kumar',
+    email: 'dharathi@gmail.com',
+    specialty: 'Internal Medicine',
+    initials: 'DK',
+  },
+}
+
+export const patients = {
+  1: {
+    id: 1,
+    name: 'John Anderson',
+    mrn: 'MRN-789456',
+    age: 45,
+    gender: 'Male',
+    dob: '03/15/1979',
+    lastVisit: 'Jan 15, 2024',
+    diagnosis: 'Type 2 Diabetes',
+    status: 'Active',
+    image: 'https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=400&q=80',
+  },
+  2: {
+    id: 2,
+    name: 'Emily Martinez',
+    mrn: 'MRN-456123',
+    age: 32,
+    gender: 'Female',
+    dob: '07/22/1992',
+    lastVisit: 'Jan 10, 2024',
+    diagnosis: 'Hypertension',
+    status: 'Active',
+    image: 'https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=400&q=80',
+  },
+  3: {
+    id: 3,
+    name: 'Robert Johnson',
+    mrn: 'MRN-321654',
+    age: 58,
+    gender: 'Male',
+    dob: '11/08/1966',
+    lastVisit: 'Dec 28, 2023',
+    diagnosis: 'Coronary Artery Disease',
+    status: 'Active',
+    image: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=400&q=80',
+  },
+  4: {
+    id: 4,
+    name: 'Sarah Williams',
+    mrn: 'MRN-654321',
+    age: 29,
+    gender: 'Female',
+    dob: '05/12/1995',
+    lastVisit: 'Jan 20, 2024',
+    diagnosis: 'Asthma',
+    status: 'Active',
+    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?auto=format&fit=crop&w=400&q=80',
+  },
+  5: {
+    id: 5,
+    name: 'David Lee',
+    mrn: 'MRN-123789',
+    age: 51,
+    gender: 'Male',
+    dob: '09/25/1973',
+    lastVisit: 'Jan 12, 2024',
+    diagnosis: 'High Cholesterol',
+    status: 'Active',
+    image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80',
+  },
+  6: {
+    id: 6,
+    name: 'Lisa Chen',
+    mrn: 'MRN-987654',
+    age: 38,
+    gender: 'Female',
+    dob: '12/03/1986',
+    lastVisit: 'Jan 19, 2024',
+    diagnosis: 'Migraine',
+    status: 'Active',
+    image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=400&q=80',
+  },
+}
+
+export const getDoctor = (doctorId) => doctorData[doctorId] || doctorData.priya
+
+export const getPatient = (patientId) => patients[patientId] || patients[1]
+

@@ -1,0 +1,406 @@
+.schedule-page {
+  min-height: 100vh;
+  background: #ecebf7;
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.schedule-header {
+  background: #ffffff;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-icon {
+  width: auto;
+  height: auto;
+  color: white;
+  font-size: 24px;
+}
+
+.header-title {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 1.2em;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.header-subtitle {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.8em;
+  font-weight: 300;
+  color: #FFFFFF;
+  margin: 4px 0 0;
+  line-height: 1.2;
+}
+
+.header-right {
+  display: flex;
+  gap: 12px;
+}
+
+.theme-btn,
+.signout-btn {
+  padding: 8px 16px;
+  background: #F3F3F3;
+  border: 1px solid #DDDDDD;
+  border-radius: 6px;
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.9em;
+  font-weight: 400;
+  color: #333333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.theme-btn:hover,
+.signout-btn:hover {
+  background: #E8E8E8;
+}
+
+.signout-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.schedule-content {
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.user-info-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  background: #FFFFFF;
+  padding: 20px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.user-avatar {
+  width: 64px;
+  height: 64px;
+  background: #8A6B9D;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 1.1em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.user-name {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #333333;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.user-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.specialty-badge {
+  background: #8A6B9D;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.85em;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.user-email {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: #6C757D;
+  line-height: 1.2;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #6A6C9B;
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.9em;
+  font-weight: 400;
+  text-decoration: none;
+  margin-bottom: 32px;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: #8A6B9D;
+}
+
+.schedule-header-section {
+  margin-bottom: 32px;
+}
+
+.schedule-title {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #333333;
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+.schedule-date {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.9em;
+  font-weight: 400;
+  color: #6C757D;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 24px;
+  color: white;
+}
+
+.stat-icon.purple {
+  background: #8A6B9D;
+}
+
+.stat-icon.green {
+  background: #52C41A;
+}
+
+.stat-icon.orange {
+  background: #FAAD14;
+}
+
+.stat-icon.blue {
+  background: #1890FF;
+}
+
+.stat-number {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.9em;
+  font-weight: 400;
+  color: #333333;
+  line-height: 1.2;
+}
+
+.appointments-section {
+  margin-top: 40px;
+}
+
+.appointments-title {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #333333;
+  margin: 0 0 24px;
+  line-height: 1.2;
+}
+
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.appointment-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.appointment-time {
+  min-width: 100px;
+}
+
+.time-main {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 1em;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.time-duration {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: #6C757D;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.2;
+}
+
+.duration-icon {
+  font-size: 0.85em;
+}
+
+.appointment-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.patient-avatar {
+  width: 48px;
+  height: 48px;
+  background: #8A6B9D;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.patient-details {
+  flex: 1;
+}
+
+.patient-name {
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.appointment-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: #6C757D;
+  line-height: 1.2;
+}
+
+.meta-separator {
+  color: #6C757D;
+  font-size: 0.85em;
+}
+
+.meta-icon {
+  font-size: 0.75em;
+}
+
+.status-badge {
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-family: 'Inter', 'Roboto', 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 0.8em;
+  font-weight: 400;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.status-badge.confirmed {
+  background: #E8F5E9;
+  color: #52C41A;
+}
+
+.status-badge.pending {
+  background: #FFF7E6;
+  color: #FAAD14;
+}
+
+@media (max-width: 968px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .appointment-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .schedule-content {
+    padding: 20px;
+  }
+}

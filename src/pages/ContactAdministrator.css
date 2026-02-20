@@ -1,0 +1,240 @@
+/* ============================= */
+/* 🌸 PAGE BACKGROUND            */
+/* ============================= */
+
+.contact-admin-page {
+  min-height: 100vh;
+  background: #f2f1ff; /* soft lavender background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  font-family: "Inter", sans-serif;
+}
+
+/* ============================= */
+/* 📦 CONTAINER CARD             */
+/* ============================= */
+
+.contact-admin-container {
+  width: 100%;
+  max-width: 650px;
+  background: white;
+  border-radius: 18px;
+  padding: 45px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+/* ============================= */
+/* 🔙 BACK LINK                  */
+/* ============================= */
+
+.contact-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #7c6fa8;
+  text-decoration: none;
+  margin-bottom: 25px;
+  transition: 0.2s;
+}
+
+.contact-back-link:hover {
+  color: #5f5292;
+  text-decoration: underline;
+}
+
+/* ============================= */
+/* 🛡 HEADER SECTION              */
+/* ============================= */
+
+.contact-admin-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.contact-admin-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c6fa8, #9b8bc5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 30px;
+}
+
+.contact-admin-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #1f2937;
+}
+
+.contact-admin-subtitle {
+  font-size: 15px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* ============================= */
+/* 📝 FORM STYLING               */
+/* ============================= */
+
+.contact-admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Form Group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Labels */
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Inputs / Select / Textarea */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+
+  /* ✅ Fix black input issue */
+  background-color: white !important;
+
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+
+  font-size: 14px;
+  color: #1f2937;
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Placeholder */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #9ca3af;
+}
+
+/* Focus Glow */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #7c6fa8;
+  box-shadow: 0 0 0 4px rgba(124, 111, 168, 0.2);
+}
+
+/* Textarea */
+.form-group textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+/* Autofill Fix */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  background-color: white !important;
+  -webkit-text-fill-color: #1f2937 !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* ============================= */
+/* ✉ SUBMIT BUTTON              */
+/* ============================= */
+
+.contact-submit-btn {
+  width: 100%;
+  padding: 14px;
+
+  background: linear-gradient(135deg, #7c6fa8, #9b8bc5);
+  color: white;
+
+  border: none;
+  border-radius: 12px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(124, 111, 168, 0.35);
+}
+
+.contact-submit-btn:active {
+  transform: translateY(0);
+}
+
+/* ============================= */
+/* ✅ SUCCESS MESSAGE            */
+/* ============================= */
+
+.contact-success-message {
+  text-align: center;
+  padding: 35px 15px;
+}
+
+.success-icon {
+  font-size: 60px;
+  color: #10b981;
+  margin-bottom: 18px;
+}
+
+.contact-success-message h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #1f2937;
+}
+
+.contact-success-message p {
+  font-size: 15px;
+  color: #6b7280;
+}
+
+.redirect-message {
+  margin-top: 12px;
+  font-style: italic;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* ============================= */
+/* 📱 RESPONSIVE                */
+/* ============================= */
+
+@media (max-width: 600px) {
+  .contact-admin-container {
+    padding: 25px;
+  }
+
+  .contact-admin-title {
+    font-size: 22px;
+  }
+}

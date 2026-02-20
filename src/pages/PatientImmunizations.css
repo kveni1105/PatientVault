@@ -1,0 +1,73 @@
+.patient-immunizations {
+  min-height: 100vh;
+}
+html,
+body,
+.patient-immunizations {
+  background-color: #ecebf7;
+  margin: 0;
+  min-height: 100vh;
+}
+.visit-card-header{
+  font-family:'playfair display',serif;
+  font-size: 1rem;
+    
+}
+.immunization-date-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 6px 14px;
+  background: #7C6FA8;
+  color: white;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.immunization-content {
+  flex: 1;
+}
+
+.immunization-title {
+  font-family: 'Inter', sans-serif;
+   font-weight: 500;
+  font-size: 0.9rem;
+  color: #1f2937;
+  margin-bottom: 10px;
+  line-height: 0.01;
+}
+
+.immunization-details {
+font-family:'playfair display',serif;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  color: #2c2399;
+}
+
+.immunization-provider {
+  font-family:'playfair display',serif;
+  font-size: 0.9rem;
+  color: #2c2399;
+}
+
+.immunization-lot {
+  font-family:'playfair display',serif;
+  font-size: 0.9rem;
+  color: #2c2399;
+ 
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #9ca3af;
+  font-size: 1.1rem;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6b7280;
+  font-size: 1.1rem;
+}
