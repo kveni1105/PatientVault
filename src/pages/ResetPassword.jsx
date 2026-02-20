@@ -15,41 +15,45 @@ function ResetPassword() {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+const handleSubmit = (e) => {
+  e.preventDefault()
+  setError('')
+  setSuccess('')
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    setError('')
-    setSuccess('')
+  const storedOtp = localStorage.getItem('resetOtp')
+  const userKey = localStorage.getItem('resetUserKey')
 
-    const storedOtp = localStorage.getItem('resetOtp')
-    const email = localStorage.getItem('resetEmail')
-    const role = localStorage.getItem('resetRole') || 'doctor'
-    if (!storedOtp || !email) {
-      setError('OTP expired or not generated. Please request again.')
-      return
-    }
-    if (otpInput !== storedOtp) {
-      setError('Invalid OTP.')
-      return
-    }
-    if (newPassword.length < 6) {
-      setError('New password must be at least 6 characters.')
-      return
-    }
-    if (newPassword !== confirmPassword) {
-      setError('New password and confirmation do not match.')
-      return
-    }
-
-    // Store new password for resolved role
-    localStorage.setItem(`userPassword_${role}`, newPassword)
-    localStorage.removeItem('resetOtp')
-    localStorage.removeItem('resetEmail')
-    localStorage.removeItem('resetRole')
-    setSuccess('Password updated. Redirecting to Sign In...')
-    setTimeout(() => navigate('/login'), 1200)
+  if (!storedOtp || !userKey) {
+    setError('OTP expired or not generated.')
+    return
   }
 
+  if (otpInput !== storedOtp) {
+    setError('Invalid OTP.')
+    return
+  }
+
+  if (newPassword.length < 6) {
+    setError('New password must be at least 6 characters.')
+    return
+  }
+
+  if (newPassword !== confirmPassword) {
+    setError('Passwords do not match.')
+    return
+  }
+
+  // ✅ Store using SAME key structure as login
+  localStorage.setItem(`userPassword_${userKey}`, newPassword)
+
+  // Cleanup
+  localStorage.removeItem('resetOtp')
+  localStorage.removeItem('resetUserKey')
+
+  setSuccess('Password updated. Redirecting to Sign In...')
+
+  setTimeout(() => navigate('/login'), 1200)
+}
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh', background: 'linear-gradient(135deg, #ecebf7 0%, #ecebf7 100%)' }}>
       <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', p: 5, bgcolor: 'white', width: '100%' }}>

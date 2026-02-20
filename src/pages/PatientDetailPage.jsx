@@ -20,7 +20,7 @@ function PatientDetailPage() {
   const { doctorId, patientId } = useParams()
   const doctor = getDoctor(doctorId)
   const patient = getPatient(patientId)
-
+zz
   const recordCards = [
     {
       to: 'clinical-notes',

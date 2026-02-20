@@ -25,12 +25,11 @@ const patientEmails = {
 }
 const nurseEmails = ['nurse@hospital.com']
 const adminEmails = ['veni@hospital.com', 'durga@hospital.com', 'admin@hospital.com']
-const superAdminEmails = ['anu@hospital.com', 'axya@hospital.com', 'superadmin@hospital.com']
 
 const defaultBgImage = 'https://i.pinimg.com/736x/f4/9b/4a/f49b4af3a11847416a03a0c8b00f7361.jpg'
 
 function getRoleFromEmail(emailLower) {
-  if (superAdminEmails.includes(emailLower)) return 'superadmin'
+
   if (adminEmails.includes(emailLower)) return 'administrator'
   if (doctorEmails[emailLower]) return 'doctor'
   if (patientEmails[emailLower]) return 'patient'
@@ -44,103 +43,164 @@ function Login() {
   const [rememberMe, setRememberMe] = useState(false)
   const [error, setError] = useState('')
   const navigate = useNavigate()
+  function isFirstLogin(role) {
+  const flag = localStorage.getItem(`isFirstLogin_${role}`)
+  return flag === null || flag === 'true'
+}
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    setError('')
+const handleSubmit = (e) => {
+  e.preventDefault()
+  setError('')
 
-    const emailLower = email.trim().toLowerCase()
-    const role = getRoleFromEmail(emailLower)
+  const emailLower = email.trim().toLowerCase()
+  const role = getRoleFromEmail(emailLower)
 
-    if (!role) {
-      setError('Email not found. Please check your email or contact administrator.')
+  if (!role) {
+    setError('Email not found. Please check your email.')
+    return
+  }
+
+  let userKey = ''
+
+  // ===== DOCTOR =====
+  if (role === 'doctor') {
+    const doctorInfo = doctorEmails[emailLower]
+    userKey = `doctor_${doctorInfo.id}`
+
+    const storedPassword =
+      localStorage.getItem(`userPassword_${userKey}`) || 'doctor@123'
+
+    if (password !== storedPassword) {
+      setError('Invalid credentials.')
       return
     }
 
-    // --- Doctor login ---
-    if (role === 'doctor') {
-      const doctorInfo = doctorEmails[emailLower]
-      const storedDoctorPassword = localStorage.getItem('userPassword_doctor')
-      const DOCTOR_PASSWORD = storedDoctorPassword || 'doctor@123'
+    const isFirstLogin =
+      localStorage.getItem(`isFirstLogin_${userKey}`) !== 'false'
 
-      if (password !== DOCTOR_PASSWORD) {
-        setError('Invalid credentials. Please check your email and password.')
-        return
-      }
+    if (isFirstLogin) {
+      const otp = Math.floor(100000 + Math.random() * 900000).toString()
 
-      localStorage.setItem('currentDoctor', JSON.stringify({ ...doctorInfo, email: emailLower }))
-      if (rememberMe) localStorage.setItem(`rememberEmail_doctor_${doctorInfo.id}`, emailLower)
-      navigate(`/doctor/${doctorInfo.id}/dashboard`)
+      localStorage.setItem(`otp_${userKey}`, otp)
+      localStorage.setItem('tempUserKey', userKey)
+      localStorage.setItem('tempUserRole', role)
+
+      navigate('/verify-otp')
       return
     }
 
-    // --- Patient login ---
-    if (role === 'patient') {
-      const patientInfo = patientEmails[emailLower]
-      const storedPatientPassword = localStorage.getItem('userPassword_patient')
-      const PATIENT_PASSWORD = storedPatientPassword || 'patient@123'
+    localStorage.setItem('currentDoctor', JSON.stringify(doctorInfo))
+    navigate(`/doctor/${doctorInfo.id}/dashboard`)
+    return
+  }
 
-      if (password !== PATIENT_PASSWORD) {
-        setError('Invalid credentials. Please check your email and password.')
-        return
-      }
+  // ===== PATIENT =====
+  if (role === 'patient') {
+    const patientInfo = patientEmails[emailLower]
+    userKey = `patient_${patientInfo.id}`
 
-      localStorage.setItem('currentPatient', JSON.stringify({ ...patientInfo, email: emailLower }))
-      if (rememberMe) localStorage.setItem(`rememberEmail_patient_${patientInfo.id}`, emailLower)
-      navigate('/patient/dashboard')
+    const storedPassword =
+      localStorage.getItem(`userPassword_${userKey}`) || 'patient@123'
+
+    if (password !== storedPassword) {
+      setError('Invalid credentials.')
       return
     }
 
-    // --- Nurse login ---
-    if (role === 'nurse') {
-      const storedNursePassword = localStorage.getItem('userPassword_nurse')
-      const NURSE_PASSWORD = storedNursePassword || 'nurse@123'
+    const isFirstLogin =
+      localStorage.getItem(`isFirstLogin_${userKey}`) !== 'false'
 
-      if (password !== NURSE_PASSWORD) {
-        setError('Invalid credentials. Please check your email and password.')
-        return
-      }
+    if (isFirstLogin) {
+      const otp = Math.floor(100000 + Math.random() * 900000).toString()
 
-      if (rememberMe) localStorage.setItem('rememberEmail_nurse', emailLower)
-      navigate('/nurse/patients')
+      localStorage.setItem(`otp_${userKey}`, otp)
+      localStorage.setItem('tempUserKey', userKey)
+      localStorage.setItem('tempUserRole', role)
+
+      navigate('/verify-otp')
       return
     }
 
-    // --- Administrator login ---
-    if (role === 'administrator') {
-      const storedAdminPassword = localStorage.getItem('userPassword_administrator')
-      const ADMIN_PASSWORD = storedAdminPassword || 'admin@123'
+    localStorage.setItem('currentPatient', JSON.stringify(patientInfo))
+    navigate('/patient/dashboard')
+    return
+  }
 
-      if (password !== ADMIN_PASSWORD) {
-        setError('Invalid credentials. Please check your email and password.')
-        return
-      }
+  // ===== NURSE =====
+  if (role === 'nurse') {
+    userKey = `nurse_${emailLower}`
 
-      if (rememberMe) localStorage.setItem('rememberEmail_administrator', emailLower)
-      const adminName = emailLower === 'veni@hospital.com' ? 'Veni' : emailLower === 'durga@hospital.com' ? 'Durga' : 'Mark Wilson'
-      localStorage.setItem('currentAdmin', JSON.stringify({ name: adminName, email: emailLower, initials: adminName.split(' ').map(n => n[0]).join('').toUpperCase() }))
-      localStorage.setItem('isSuperAdmin', 'false')
-      navigate('/admin/dashboard')
+    const storedPassword =
+      localStorage.getItem(`userPassword_${userKey}`) || 'nurse@123'
+
+    if (password !== storedPassword) {
+      setError('Invalid credentials.')
       return
     }
 
-    // --- Super Admin login ---
-    if (role === 'superadmin') {
-      const storedSuperAdminPassword = localStorage.getItem('userPassword_superadmin')
-      const SUPER_ADMIN_PASSWORD = storedSuperAdminPassword || 'superadmin@123'
+    const isFirstLogin =
+      localStorage.getItem(`isFirstLogin_${userKey}`) !== 'false'
 
-      if (password !== SUPER_ADMIN_PASSWORD) {
-        setError('Invalid credentials. Please check your email and password.')
-        return
-      }
+    if (isFirstLogin) {
+      const otp = Math.floor(100000 + Math.random() * 900000).toString()
 
-      if (rememberMe) localStorage.setItem('rememberEmail_superadmin', emailLower)
-      const superAdminName = emailLower === 'anu@hospital.com' ? 'Anu' : emailLower === 'axya@hospital.com' ? 'Axya' : 'Super Admin'
-      localStorage.setItem('currentAdmin', JSON.stringify({ name: superAdminName, email: emailLower, initials: superAdminName.split(' ').map(n => n[0]).join('').toUpperCase() }))
-      localStorage.setItem('isSuperAdmin', 'true')
-      navigate('/admin/dashboard')
+      localStorage.setItem(`otp_${userKey}`, otp)
+      localStorage.setItem('tempUserKey', userKey)
+      localStorage.setItem('tempUserRole', role)
+
+      navigate('/verify-otp')
       return
     }
+
+    navigate('/nurse/patients')
+    return
+  }
+
+  // ===== ADMIN =====
+  if (role === 'administrator') {
+    userKey = `administrator_${emailLower}`
+
+    const storedPassword =
+      localStorage.getItem(`userPassword_${userKey}`) || 'admin@123'
+
+    if (password !== storedPassword) {
+      setError('Invalid credentials.')
+      return
+    }
+
+    const isFirstLogin =
+      localStorage.getItem(`isFirstLogin_${userKey}`) !== 'false'
+
+    if (isFirstLogin) {
+      const otp = Math.floor(100000 + Math.random() * 900000).toString()
+
+      localStorage.setItem(`otp_${userKey}`, otp)
+      localStorage.setItem('tempUserKey', userKey)
+      localStorage.setItem('tempUserRole', role)
+
+      navigate('/verify-otp')
+      return
+    }
+
+    const adminName =
+      emailLower === 'veni@hospital.com'
+        ? 'Veni'
+        : emailLower === 'durga@hospital.com'
+        ? 'Durga'
+        : 'Admin'
+
+    localStorage.setItem(
+      'currentAdmin',
+      JSON.stringify({
+        name: adminName,
+        email: emailLower,
+        initials: adminName.charAt(0).toUpperCase(),
+      })
+    )
+
+    navigate('/admin/dashboard')
+    return
+  }
 
     setError('Invalid credentials. Please check your email and password.')
   }

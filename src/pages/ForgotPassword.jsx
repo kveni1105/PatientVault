@@ -7,7 +7,6 @@ import Typography from '@mui/material/Typography'
 import TextField from '@mui/material/TextField'
 import Button from '@mui/material/Button'
 import Alert from '@mui/material/Alert'
-
 function ForgotPassword() {
   const location = useLocation()
   const passedRole = location.state?.role
@@ -16,21 +15,61 @@ function ForgotPassword() {
   const [info, setInfo] = useState('')
   const navigate = useNavigate()
 
+  const doctorEmails = {
+    'doctorpriya@gmail.com': { id: 'priya' },
+    'dharathi@gmail.com': { id: 'dharathi' }
+  }
+
+  const patientEmails = {
+    'john@gmail.com': { id: 1 },
+    'emily@gmail.com': { id: 2 }
+  }
+
   const handleSendOtp = (e) => {
     e.preventDefault()
-    const generated = Math.floor(100000 + Math.random() * 900000).toString()
-    localStorage.setItem('resetEmail', email)
-    localStorage.setItem('resetOtp', generated)
-    if (passedRole) {
-      localStorage.setItem('resetRole', passedRole)
+
+    const emailLower = email.trim().toLowerCase()
+    let role = passedRole || localStorage.getItem('resetRole')
+
+    if (!role) {
+      setInfo('Role not detected.')
+      return
     }
+
+    let userKey = ''
+
+    if (role === 'doctor') {
+      const doctorInfo = doctorEmails[emailLower]
+      if (!doctorInfo) {
+        setInfo('Doctor not found.')
+        return
+      }
+      userKey = `doctor_${doctorInfo.id}`
+    } 
+    else if (role === 'patient') {
+      const patientInfo = patientEmails[emailLower]
+      if (!patientInfo) {
+        setInfo('Patient not found.')
+        return
+      }
+      userKey = `patient_${patientInfo.id}`
+    } 
+    else {
+      userKey = `${role}_${emailLower}`
+    }
+
+    const generated = Math.floor(100000 + Math.random() * 900000).toString()
+
+    localStorage.setItem('resetUserKey', userKey)
+    localStorage.setItem('resetOtp', generated)
+
     setOtp(generated)
-    setInfo('OTP sent (demo: shown below). Proceed to Set New Password.')
+    setInfo('OTP sent (demo: shown below).')
+
     setTimeout(() => {
       navigate('/reset-password')
     }, 900)
   }
-
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh', background: 'linear-gradient(135deg, #ecebf7 0%, #ecebf7 100%)' }}>
       <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', p: 5, bgcolor: 'white', width: '100%' }}>

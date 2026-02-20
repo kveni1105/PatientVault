@@ -14,6 +14,7 @@ import MenuItem from '@mui/material/MenuItem'
 import Paper from '@mui/material/Paper'
 import Alert from '@mui/material/Alert'
 
+
 const patients = {
   1: { name: 'John Anderson', mrn: 'MRN-789456', image: 'https://i.pinimg.com/1200x/54/0b/e1/540be130e4972700591831e1a7737b4a.jpg' },
   2: { name: 'Emily Martinez', mrn: 'MRN-456123', image: 'https://i.pinimg.com/736x/47/d0/39/47d03980cdfaa72a4fbaeed0351db3bd.jpg' },
@@ -38,6 +39,7 @@ const labPanels = {
   ],
 }
 
+
 export default function NurseLabEntryPage() {
   const { patientId } = useParams()
   const navigate = useNavigate()
@@ -48,6 +50,23 @@ export default function NurseLabEntryPage() {
   const [tests, setTests] = useState([])
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+  // Vaccination States
+const [vaccinationForm, setVaccinationForm] = useState({
+  name: '',
+  date: '',
+  notes: ''
+})
+
+const [showVaccinationForm, setShowVaccinationForm] = useState(false)
+
+const handleAddVaccination = () => {
+  setVaccinationForm({
+    name: '',
+    date: '',
+    notes: ''
+  })
+  setShowVaccinationForm(true)
+}
   const [uploadedFileName, setUploadedFileName] = useState('')
 
   const handlePanelSelect = (panel) => {
@@ -56,6 +75,25 @@ export default function NurseLabEntryPage() {
       labPanels[panel].map(t => ({ ...t, value: '', status: 'Normal' }))
     )
   }
+const saveClinicalRecord = (type, title, recordDate, data) => {
+  const key = `patient_${patientId}_clinical_records`
+
+  const existing = JSON.parse(localStorage.getItem(key) || '[]')
+
+  const newRecord = {
+    id: crypto.randomUUID(),
+    type, // 'lab' or 'vaccination'
+    title,
+    date: recordDate,
+    createdAt: new Date().toISOString(),
+    createdBy: 'Nurse',
+    data,
+  }
+
+  existing.unshift(newRecord)
+
+  localStorage.setItem(key, JSON.stringify(existing))
+}
 
   const updateTest = (index, value) => {
     const updated = [...tests]
@@ -372,6 +410,90 @@ export default function NurseLabEntryPage() {
             sx={{ mt: 2, py: 1.4, fontWeight: 600, bgcolor: '#7c6fa8' }}>
             Save Lab Results
           </Button>
+<Button
+  onClick={handleAddVaccination}
+  variant="contained"
+  sx={{
+    mt: 2,
+    bgcolor: '#8b79c8',
+    '&:hover': { bgcolor: '#6a5aa0' }
+  }}
+>
+  Add Vaccination
+</Button>
+{showVaccinationForm && (
+  <Paper
+    sx={{
+      mt: 4,
+      p: 4,
+      borderRadius: 4,
+      border: '1px solid #7C6FA8',
+      bgcolor: '#faf9ff',
+    }}
+  >
+    <Typography fontWeight={600} mb={2}>
+      Vaccination Record
+    </Typography>
+
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+      <TextField
+        label="Vaccine Name"
+        value={vaccinationForm.name}
+        onChange={(e) =>
+          setVaccinationForm({ ...vaccinationForm, name: e.target.value })
+        }
+        fullWidth
+      />
+
+      <TextField
+        type="date"
+        label="Vaccination Date"
+        InputLabelProps={{ shrink: true }}
+        value={vaccinationForm.date}
+        onChange={(e) =>
+          setVaccinationForm({ ...vaccinationForm, date: e.target.value })
+        }
+        fullWidth
+      />
+
+      <TextField
+        label="Notes"
+        multiline
+        rows={3}
+        value={vaccinationForm.notes}
+        onChange={(e) =>
+          setVaccinationForm({ ...vaccinationForm, notes: e.target.value })
+        }
+        fullWidth
+      />
+
+      <Button
+        variant="contained"
+        sx={{
+          alignSelf: 'flex-start',
+          bgcolor: '#7c6fa8',
+          '&:hover': { bgcolor: '#6a5aa0' }
+        }}
+        onClick={() => {
+          saveClinicalRecord(
+  'vaccination',
+  vaccinationForm.name,
+  vaccinationForm.date,
+  vaccinationForm
+)
+
+setShowVaccinationForm(false)
+setVaccinationForm({ name: '', date: '', notes: '' })
+
+          setShowVaccinationForm(false)
+          setVaccinationForm({ name: '', date: '', notes: '' })
+        }}
+      >
+        Save Vaccination
+      </Button>
+    </Box>
+  </Paper>
+)}
         </Paper>
         <Paper
   sx={{

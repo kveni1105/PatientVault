@@ -282,7 +282,7 @@ function AdminMasterData() {
                     <TableCell><Box component="span" sx={{ px: 1, py: 0.5, borderRadius: 1, fontSize: '0.8em', fontWeight: 400, bgcolor: medicine.status === 'Active' ? '#E8F5E9' : '#FFF7E6', color: medicine.status === 'Active' ? '#52C41A' : '#FAAD14' }}>{medicine.status}</Box></TableCell>
                     <TableCell>
                       <IconButton size="small" onClick={() => handleEditMedicine(medicine)} sx={{ color: '#333', bgcolor: '#f3f3f3', mr: 0.5, '&:hover': { bgcolor: '#e8e8e8' } }}><FaEdit /></IconButton>
-                      <IconButton size="small" onClick={() => handleDeleteMedicine(medicine.id)} sx={{ color: '#fff', bgcolor: '#d83a4a', '&:hover': { bgcolor: '#c82333' } }}><FaTrash /></IconButton>
+                      <IconButton size="small" onClick={() => handleDeleteMedicine(medicine.id)} sx={{  color: '#dc3545', bgcolor: 'transparent', '&:hover': { bgcolor: 'rgba(220,53,69,0.08)' } }}><FaTrash /></IconButton>
                     </TableCell>
                   </TableRow>
                 ))}

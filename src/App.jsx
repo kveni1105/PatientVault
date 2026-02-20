@@ -8,6 +8,7 @@ import DoctorDashboard from './pages/DoctorDashboard'
 import SchedulePage from './pages/SchedulePage'
 import PatientsPage from './pages/PatientsPage'
 import PatientDetailPage from './pages/PatientDetailPage'
+import DoctorEditProfile from "./pages/DoctorEditProfile";
 import NursePatientsPage from './pages/NursePatientsPage'
 import NurseLabEntryPage from './pages/NurseLabEntryPage'
 import PatientDashboard from './pages/PatientDashboard'
@@ -26,6 +27,7 @@ import ContactAdministrator from './pages/ContactAdministrator'
 import PatientClinicalNotesPage from './pages/PatientClinicalNotesPage'
 import PatientHistoryPage from './pages/PatientHistoryPage'
 import PatientLabResultsPage from './pages/PatientLabResultsPage'
+import VerifyOTP from './pages/Verify'
 
 function App() {
   return (
@@ -45,7 +47,7 @@ function App() {
         <Route path="/nurse/patients" element={<NursePatientsPage />} />
         <Route path="/nurse/patient/:patientId/lab-entry" element={<NurseLabEntryPage />} />
         <Route path="/doctor/:id" element={<DoctorDetail />} />
-
+<Route path="/doctor/:doctorId/edit-profile" element={<DoctorEditProfile />} />
         <Route path="/patient/dashboard" element={<PatientDashboard />} />
         <Route path="/patient/medical-history" element={<PatientMedicalHistory />} />
           <Route path="/doctor/:doctorId/patient/:patientId/history" element={<PatientHistoryPage />} />
@@ -60,6 +62,7 @@ function App() {
         <Route path="/admin/master-data" element={<AdminMasterData />} />
         <Route path="/admin/user-management" element={<AdminUserManagement />} />
         <Route path="/contact-admin/:role" element={<ContactAdministrator />} />
+        <Route path="/verify-otp" element={<VerifyOTP />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>

@@ -5,12 +5,16 @@ import CssBaseline from '@mui/material/CssBaseline'
 import { theme } from './theme'
 import './index.css'
 import App from './App.jsx'
+import { ProfileProvider } from './context/ProfileContext'
+
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <App />
+      <ProfileProvider>   {/* ✅ ADD THIS */}
+        <App />
+      </ProfileProvider>
     </ThemeProvider>
   </StrictMode>,
 )

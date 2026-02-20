@@ -104,6 +104,7 @@ function AdminUserManagement() {
     emergencyContactName: '',
     emergencyContactRelationship: '',
     emergencyContactPhone: '',
+    assignedDoctor: '',
     // Account
     accountStatus: true,
     emailVerified: false,
@@ -158,6 +159,8 @@ function AdminUserManagement() {
       emergencyContactName: user.emergencyContactName || '',
       emergencyContactRelationship: user.emergencyContactRelationship || '',
       emergencyContactPhone: user.emergencyContactPhone || '',
+      assignedDoctor: user.assignedDoctor || '',
+
       accountStatus: user.accountStatus !== undefined ? user.accountStatus : true,
       emailVerified: user.emailVerified !== undefined ? user.emailVerified : false,
       password: ''
@@ -255,6 +258,7 @@ function AdminUserManagement() {
       </Box>
     )
   }
+const doctorsList = users.filter(user => user.role === 'Doctor')
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: '#ecebf7', fontFamily: "'Inter', sans-serif" }}>
@@ -320,7 +324,12 @@ function AdminUserManagement() {
                     <TableCell sx={{ color: '#6b7280' }}>{user.email}</TableCell>
                     <TableCell sx={{ color: '#6b7280' }}>{user.phone}</TableCell>
                     <TableCell><Box component="span" sx={getRoleBadgeSx(user.role)}>{user.role}</Box></TableCell>
-                    <TableCell sx={{ color: '#6b7280' }}>{user.department || '-'}</TableCell>
+<TableCell sx={{ color: '#6b7280' }}>
+  {user.role === 'Patient'
+    ? user.assignedDoctor || '-'
+    : user.department || '-'}
+</TableCell>
+
                     <TableCell><Box component="span" sx={{ px: 1, py: 0.5, borderRadius: 1.5, fontSize: '0.85rem', fontWeight: 500, bgcolor: user.status === 'Active' ? '#d1fae5' : '#fee2e2', color: user.status === 'Active' ? '#065f46' : '#991b1b' }}>{user.status}</Box></TableCell>
                     <TableCell>
                       <IconButton size="small" onClick={() => handleEdit(user)} sx={{ color: '#6b7280', bgcolor: '#f3f4f6', mr: 0.5, '&:hover': { bgcolor: '#e5e7eb' } }}><FaEdit /></IconButton>
@@ -400,6 +409,24 @@ function AdminUserManagement() {
                 </Select>
               </FormControl>
               <TextField label="Address" value={formData.address} onChange={(e) => setFormData({ ...formData, address: e.target.value })} fullWidth margin="dense" multiline rows={3} placeholder="Complete address" />
+                <FormControl fullWidth margin="dense">
+  <InputLabel>Assigned Doctor</InputLabel>
+  <Select
+    value={formData.assignedDoctor}
+    label="Assigned Doctor"
+    onChange={(e) =>
+      setFormData({ ...formData, assignedDoctor: e.target.value })
+    }
+  >
+    <MenuItem value="">Select doctor</MenuItem>
+    {doctorsList.map(doc => (
+      <MenuItem key={doc.id} value={doc.name}>
+        {doc.name}
+      </MenuItem>
+    ))}
+  </Select>
+</FormControl>
+
               <TextField label="Emergency Contact Name" value={formData.emergencyContactName} onChange={(e) => setFormData({ ...formData, emergencyContactName: e.target.value })} fullWidth margin="dense" placeholder="Contact name" />
               <TextField label="Relationship" value={formData.emergencyContactRelationship} onChange={(e) => setFormData({ ...formData, emergencyContactRelationship: e.target.value })} fullWidth margin="dense" placeholder="Spouse, Parent, etc." />
               <TextField label="Emergency Contact Phone" type="tel" value={formData.emergencyContactPhone} onChange={(e) => setFormData({ ...formData, emergencyContactPhone: e.target.value })} fullWidth margin="dense" placeholder="+1 234-567-8900" />

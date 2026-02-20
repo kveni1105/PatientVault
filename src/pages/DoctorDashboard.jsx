@@ -73,7 +73,26 @@ function DoctorDashboard() {
           <Button component={Link} to="/login" startIcon={<FaSignOutAlt />} variant="contained" sx={{ py: 1, px: 2.25, borderRadius: 2, fontSize: 14, bgcolor: '#7c6fa8', '&:hover': { bgcolor: '#6a5aa0' } }}>Sign Out</Button>
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.75, py: 1.75, px: { xs: 3, md: 5 }, bgcolor: '#fafafa', borderTop: '1px solid #e5e7eb' }}>
-          <Box sx={{ width: 40, height: 40, bgcolor: '#e3e1ed', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: '"Playfair Display", serif', fontSize: '0.75rem', fontWeight: 500 }}>{doctor.initials}</Box>
+         <Box
+  component={Link}
+  to={`/doctor/${doctorId}/edit-profile`}
+  sx={{
+    width: 40,
+    height: 40,
+    bgcolor: '#e3e1ed',
+    borderRadius: '50%',
+    borderColor:'#7C6FA8',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    cursor: 'pointer',
+    textDecoration: 'none',
+    color: '#000'
+  }}
+>
+  {doctor.initials}
+</Box>
+
           <Box sx={{ flex: 1 }}>
             <Typography component="h2" sx={{ m: 0, fontFamily: '"Playfair Display", serif', fontSize: '1rem', fontWeight: 500 }}>{doctor.fullName}</Typography>
             <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -123,15 +142,12 @@ function DoctorDashboard() {
       {/* ================= CARDS ================= */}
       <Box sx={{ px: { xs: 3, md: 6 }, py: 5 }}>
         <Grid container spacing={4}>
-   {cards.map((card, index) => (
+   {cards.map((card) => (
   <Grid item xs={12} md={6} key={card.id}>
    <Fade
   in
   timeout={600}
-  style={{
-    transitionDelay: `${index * 300}ms`,
-    transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)', // MUI standard
-  }}
+  
 >
 
       <Box

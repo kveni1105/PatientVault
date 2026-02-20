@@ -1,13 +1,18 @@
 import { useState, useEffect } from "react";
 import { IoHeartOutline } from "react-icons/io5";
 import { Link } from "react-router-dom";
+import {jsPDF} from "jspdf";
+import TextField from '@mui/material/TextField';
+import Drawer from "@mui/material/Drawer";
+import Avatar from "@mui/material/Avatar";
+import IconButton from "@mui/material/IconButton";
 import {
   FaSignOutAlt,
   FaFileMedical,
   FaHistory,
   FaFlask,
   FaExclamationTriangle,
-  FaLink,
+  FaLink as FaLinkIcon,
   FaHeartbeat,
   FaPhone,
 } from "react-icons/fa";
@@ -16,7 +21,7 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
-import Grid from '@mui/material/Grid';
+import Grid from "@mui/material/Grid";
 
 /* Patient Default Photos */
 const malephoto =
@@ -64,7 +69,8 @@ const SimpleLineChart = ({ data, color = "#7C6FA8" }) => {
 
   const points = data
     .map((d, i) => {
-      const x = (i / (data.length - 1)) * 100;
+      const x = (data.length > 1 ? i / (data.length - 1) : 0.5)
+* 100;
       const y = 100 - ((d.value - minValue) / range) * 100;
       return `${x},${y}`;
     })
@@ -150,7 +156,9 @@ const SimpleLineChart = ({ data, color = "#7C6FA8" }) => {
 
           {/* Data Points */}
           {data.map((d, i) => {
-            const x = (i / (data.length - 1)) * 300;
+            const x =
+  (data.length > 1 ? i / (data.length - 1) : 0.5) * 300;
+
             const y = 100 - ((d.value - minValue) / range) * 100;
             return <circle key={i} cx={x} cy={y} r="4" fill={color} />;
           })}
@@ -338,6 +346,273 @@ function PatientDashboard() {
   const [clinicalNotes, setClinicalNotes] = useState([]);
   const [recentVisits, setRecentVisits] = useState([]);
 
+const [editedName, setEditedName] = useState("");
+const [editedPhone, setEditedPhone] = useState("");
+const [editedAddress, setEditedAddress] = useState("");
+const [drawerOpen, setDrawerOpen] = useState(false);
+const [editedPhotoOffset, setEditedPhotoOffset] = useState({ x: 0, y: 0 });
+const [isDraggingPhoto, setIsDraggingPhoto] = useState(false);
+const [dragStartPoint, setDragStartPoint] = useState({ x: 0, y: 0 });
+const [dragStartOffset, setDragStartOffset] = useState({ x: 0, y: 0 });
+const [editedPhotoZoom, setEditedPhotoZoom] = useState(1.6);
+const PREVIEW_CONTAINER = 180;
+const PREVIEW_IMG = Math.round(PREVIEW_CONTAINER * (editedPhotoZoom || 1.6));
+const DRAG_BOUND = Math.floor((PREVIEW_IMG - PREVIEW_CONTAINER) / 2);
+
+const downloadVisitingCard = async () => {
+  if (!patientData) return;
+
+  const themePrimary = { r: 124, g: 111, b: 168 };
+  const themeBorder = { r: 175, g: 164, b: 217 };
+
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const name = patientData.name || "";
+  const idToShow = patientData.mrn || (patientData.id != null ? String(patientData.id) : "");
+  const bloodGroup = patientData.bloodGroup || "O+";
+  const ageStr = patientData.age != null ? String(patientData.age) : "";
+  const emailStr = patientData.email || "";
+  const phoneStr = patientData.phone || "Not provided";
+  const genderStr = patientData.gender || "";
+  const dobStr = patientData.dob || "";
+  const addressStr = patientData.address || "Not provided";
+
+  const makeLogo = (size) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    const rr = (x, y, w, h, r) => {
+      const p = new Path2D();
+      p.moveTo(x + r, y);
+      p.lineTo(x + w - r, y);
+      p.quadraticCurveTo(x + w, y, x + w, y + r);
+      p.lineTo(x + w, y + h - r);
+      p.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      p.lineTo(x + r, y + h);
+      p.quadraticCurveTo(x, y + h, x, y + h - r);
+      p.lineTo(x, y + r);
+      p.quadraticCurveTo(x, y, x + r, y);
+      return p;
+    };
+    ctx.fillStyle = `rgb(${themePrimary.r},${themePrimary.g},${themePrimary.b})`;
+    ctx.fill(rr(0, 0, size, size, size * 0.28));
+    const s = size;
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = Math.max(2, size * 0.12);
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    const p = new Path2D();
+    p.moveTo(s * 0.5, s * 0.72);
+    p.bezierCurveTo(s * 0.2, s * 0.5, s * 0.1, s * 0.28, s * 0.33, s * 0.28);
+    p.bezierCurveTo(s * 0.44, s * 0.28, s * 0.5, s * 0.38, s * 0.5, s * 0.45);
+    p.bezierCurveTo(s * 0.5, s * 0.38, s * 0.56, s * 0.28, s * 0.67, s * 0.28);
+    p.bezierCurveTo(s * 0.9, s * 0.28, s * 0.8, s * 0.5, s * 0.5, s * 0.72);
+    ctx.stroke(p);
+    return canvas.toDataURL("image/png");
+  };
+  const logoDataUrl = makeLogo(120);
+
+  const cropToCircle = (dataUrl, size, imgSizePx, offsetX = 0, offsetY = 0) =>
+    new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        const w = img.width;
+        const h = img.height;
+        const cropSize = Math.min(w, h);
+        const scale = cropSize / (imgSizePx || PREVIEW_IMG);
+        let sx = Math.floor((w - cropSize) / 2 - (offsetX || 0) * scale);
+        let sy = Math.floor((h - cropSize) / 2 - (offsetY || 0) * scale);
+        if (sx < 0) sx = 0;
+        if (sy < 0) sy = 0;
+        if (sx > w - cropSize) sx = w - cropSize;
+        if (sy > h - cropSize) sy = h - cropSize;
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(img, sx, sy, cropSize, cropSize, 0, 0, size, size);
+        resolve(canvas.toDataURL("image/png"));
+      };
+      img.src = dataUrl;
+    });
+
+  doc.setFillColor(230, 230, 235);
+  doc.roundedRect(22, 22, 170, 64, 4, 4, "F");
+  doc.setFillColor(255, 255, 255);
+  doc.roundedRect(20, 20, 170, 64, 4, 4, "F");
+  doc.setDrawColor(themeBorder.r, themeBorder.g, themeBorder.b);
+  doc.roundedRect(20, 20, 170, 64, 4, 4, "D");
+
+  doc.setFillColor(themePrimary.r, themePrimary.g, themePrimary.b);
+  doc.roundedRect(20, 20, 170, 16, 4, 4, "F");
+  doc.setTextColor(255, 255, 255);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(14);
+  doc.addImage(logoDataUrl, "PNG", 22.5, 22.2, 9, 9);
+  doc.text("HealthCare", 35, 28.5);
+  doc.setTextColor(235, 233, 245);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  doc.text("Excellence in Medical Care", 35, 32.8);
+  doc.setDrawColor(255, 255, 255);
+  doc.setLineWidth(0.4);
+  doc.line(20, 36.5, 190, 36.5);
+  doc.setFillColor(247, 246, 252);
+  doc.roundedRect(24, 41.5, 162, 40, 2, 2, "F");
+
+  doc.setTextColor(0, 0, 0);
+
+  const photoX = 32;
+  const photoY = 54.5;
+  const radius = 12.5;
+  doc.setDrawColor(190, 190, 200);
+  doc.setLineWidth(1.2);
+  doc.circle(photoX, photoY, radius + 2.5, "S");
+  doc.setDrawColor(255, 255, 255);
+  doc.setLineWidth(3);
+  doc.circle(photoX, photoY, radius + 0.8, "S");
+
+  const dataUrl =
+    patientData.photo && String(patientData.photo).startsWith("data:image")
+      ? patientData.photo
+      : null;
+  if (dataUrl) {
+    try {
+      const px = (patientData.photoOffset && Number.isFinite(patientData.photoOffset.x)) ? patientData.photoOffset.x : 0;
+      const py = (patientData.photoOffset && Number.isFinite(patientData.photoOffset.y)) ? patientData.photoOffset.y : 0;
+      const pz = Number.isFinite(patientData.photoZoom) ? patientData.photoZoom : 1.6;
+      const imgPx = Math.round(PREVIEW_CONTAINER * pz);
+      const circ = await cropToCircle(dataUrl, 280, imgPx, px, py);
+      doc.addImage(circ, "PNG", photoX - radius + 1.5, photoY - radius + 1.5, radius * 2 - 3, radius * 2 - 3);
+    } catch {}
+  } else {
+    const initials = name
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((n) => n[0]?.toUpperCase())
+      .join("");
+    doc.setFontSize(11);
+    doc.text(initials || "NA", photoX, photoY + 3, { align: "center" });
+  }
+
+  const startXLeft = 54;
+  const startXRight = 110;
+  let yLeft = 46;
+  let yRight = 46;
+  doc.setDrawColor(225, 225, 235);
+  doc.line(104, 46, 104, 80);
+  doc.setFontSize(9);
+  doc.setTextColor(90, 90, 95);
+  doc.setFont("helvetica", "bold");
+  doc.text("Name:", startXLeft, yLeft);
+  doc.setFont("helvetica", "normal");
+  doc.setTextColor(20, 20, 25);
+  doc.text(String(name), startXLeft + 22, yLeft); yLeft += 5;
+  doc.setTextColor(90, 90, 95);
+  doc.setFont("helvetica", "bold");
+  doc.text("ID:", startXLeft, yLeft);
+  doc.setFont("helvetica", "normal");
+  doc.setTextColor(20, 20, 25);
+  doc.text(String(idToShow), startXLeft + 22, yLeft); yLeft += 5;
+  doc.setTextColor(90, 90, 95);
+  doc.setFont("helvetica", "bold");
+  doc.text("Age:", startXLeft, yLeft);
+  doc.setFont("helvetica", "normal");
+  doc.setTextColor(20, 20, 25);
+  doc.text(String(ageStr), startXLeft + 22, yLeft); yLeft += 5;
+  doc.setTextColor(90, 90, 95);
+  doc.setFont("helvetica", "bold");
+  doc.text("Blood:", startXLeft, yLeft);
+  doc.setFont("helvetica", "normal");
+  doc.setTextColor(20, 20, 25);
+  doc.text(String(bloodGroup), startXLeft + 22, yLeft); yLeft += 5;
+  doc.setTextColor(90, 90, 95);
+  doc.setFont("helvetica", "bold");
+  doc.text("Email:", startXRight, yRight);
+  doc.setFont("helvetica", "normal");
+  doc.setTextColor(20, 20, 25);
+  doc.text(String(emailStr), startXRight + 22, yRight); yRight += 5;
+  doc.setTextColor(90, 90, 95);
+  doc.setFont("helvetica", "bold");
+  doc.text("Phone:", startXRight, yRight);
+  doc.setFont("helvetica", "normal");
+  doc.setTextColor(20, 20, 25);
+  doc.text(String(phoneStr), startXRight + 22, yRight); yRight += 5;
+  doc.setTextColor(90, 90, 95);
+  doc.setFont("helvetica", "bold");
+  doc.text("Gender:", startXRight, yRight);
+  doc.setFont("helvetica", "normal");
+  doc.setTextColor(20, 20, 25);
+  doc.text(String(genderStr), startXRight + 22, yRight); yRight += 5;
+  doc.setTextColor(90, 90, 95);
+  doc.setFont("helvetica", "bold");
+  doc.text("DOB:", startXRight, yRight);
+  doc.setFont("helvetica", "normal");
+  doc.setTextColor(20, 20, 25);
+  doc.text(String(dobStr), startXRight + 22, yRight); yRight += 5;
+  const yAddr = Math.max(yLeft, yRight) + 5;
+  doc.setTextColor(90, 90, 95);
+  doc.setFont("helvetica", "bold");
+  doc.text("Address:", startXLeft, yAddr);
+  doc.setFont("helvetica", "normal");
+  doc.setTextColor(20, 20, 25);
+  const wrapped = doc.splitTextToSize(String(addressStr), 110);
+  doc.text(wrapped, startXLeft + 22, yAddr);
+
+  const chip = (x, y, label) => {
+    doc.setFontSize(9);
+    doc.setTextColor(124, 111, 168);
+    const w = doc.getTextWidth(label) + 6;
+    doc.setFillColor(245, 241, 255);
+    doc.roundedRect(x, y, w, 6, 1.5, 1.5, "F");
+    doc.text(label, x + 3, y + 4.2);
+  };
+  chip(54, 73, String(idToShow));
+  chip(54 + 36 + doc.getTextWidth(String(idToShow)), 73, `Blood ${String(bloodGroup)}`);
+
+  doc.save("VisitingCard.pdf");
+};
+
+
+
+const handlePhotoUpload = (event) => {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const updatedPatient = {
+        ...patientData,
+        photo: reader.result,
+      };
+
+      localStorage.setItem("currentPatient", JSON.stringify(updatedPatient));
+      setPatientData(updatedPatient);
+    };
+    reader.readAsDataURL(file);
+  }
+};
+
+const handleProfileSave = () => {
+  const updatedPatient = {
+    ...patientData,
+    name: editedName,
+    phone: editedPhone,
+    address: editedAddress,
+    photoOffset: {
+      x: editedPhotoOffset?.x || 0,
+      y: editedPhotoOffset?.y || 0,
+    },
+    photoZoom: Number.isFinite(editedPhotoZoom) ? editedPhotoZoom : 1.6,
+  };
+
+  localStorage.setItem("currentPatient", JSON.stringify(updatedPatient));
+  setPatientData(updatedPatient);
+};
+
   /* ===========================
       LOAD DATA FROM STORAGE
 =========================== */
@@ -508,12 +783,6 @@ function PatientDashboard() {
   /* ===========================
       PATIENT PHOTO SELECTION
 =========================== */
-  const patientPhoto =
-    patientData?.gender?.toLowerCase() === "male"
-      ? malephoto
-      : patientData?.gender?.toLowerCase() === "female"
-      ? femalephoto
-      : null;
 
   /* Loading State */
   if (!patientData) {
@@ -581,7 +850,7 @@ function PatientDashboard() {
   const weightData = getWeightData();
 
   return (
-    <Box sx={{ minHeight: '100vh', bgcolor: 'ecebf7', fontFamily: "'Inter', 'Roboto', sans-serif" }}>
+    <Box sx={{ minHeight: '100vh', bgcolor: '#ecebf7', fontFamily: "'Inter', 'Roboto', sans-serif" }}>
       <Box component="header" sx={{ bgcolor: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', borderBottom: '1px solid #eee', px: { xs: 2, md: 4 }, py: 2 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <Box sx={{ width: 44, height: 44, bgcolor: '#7C6FA8', borderRadius: 1.5, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: 22, boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
@@ -599,9 +868,34 @@ function PatientDashboard() {
       <Box sx={{ width: '100%', maxWidth: 1200, mx: 'auto', py: 0, pt: 3, px: { xs: 2, md: 5 }, fontFamily: "'Inter', sans-serif" }}>
         {/* PATIENT INFO - white strip, badges light gray, Active green */}
         <Box sx={{ bgcolor: '#fff', borderRadius: 2, py: 2.5, px: { xs: 2, md: 4 }, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 2, boxShadow: '0 1px 3px rgba(0,0,0,0.06)', mb: 3 ,border:'1px solid #7C6FA8'}}>
-          <Box sx={{ width: 72, height: 72, borderRadius: '50%', overflow: 'hidden', flexShrink: 0 }}>
-            {patientPhoto ? <Box component="img" src={patientPhoto} alt="Patient" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <Box sx={{ width: '100%', height: '100%', bgcolor: '#E0E0E0', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#666', fontWeight: 600, fontSize: '1.25rem' }}>{patientData.initials || "PA"}</Box>}
-          </Box>
+         <Box
+  sx={{
+    width: 72,
+    height: 72,
+    borderRadius: "50%",
+    overflow: "hidden",
+    flexShrink: 0,
+  }}
+>
+  <Box
+    component="img"
+src={
+  patientData?.photo
+    ? patientData.photo
+    : patientData?.gender &&
+      patientData.gender.toLowerCase() === "male"
+    ? malephoto
+    : patientData?.gender &&
+      patientData.gender.toLowerCase() === "female"
+    ? femalephoto
+    : ""
+}
+
+    alt="Patient"
+    sx={{ width: "100%", height: "100%", objectFit: "cover" }}
+  />
+</Box>
+
           <Box sx={{ flex: 1, minWidth: 200 }}>
             <Typography component="h2" sx={{ fontFamily: "", fontSize: '1.25rem', fontWeight: 700, color: '#222', m: 0, mb: 1 }}>{patientData.name}</Typography>
             <Box sx={{ display: 'flex', flexDirection: 'row', gap: 1.5, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -609,10 +903,35 @@ function PatientDashboard() {
               <Box component="span" sx={{ fontSize: '0.9rem',fontFamily:"playfair", color: '#333', fontWeight: 500, bgcolor: '#F0F0F0', py: 0.5, px: 1.25, borderRadius: 1.5 }}>{patientData.age} years</Box>
               <Box component="span" sx={{ fontSize: '0.9rem', fontFamily:"playfair",color: '#333', fontWeight: 500, bgcolor: '#F0F0F0', py: 0.5, px: 1.25, borderRadius: 1.5 }}>{patientData.gender}</Box>
               <Box component="span" sx={{ fontSize: '0.9rem', fontFamily:"playfair",color: '#333', fontWeight: 500, bgcolor: '#F0F0F0', py: 0.5, px: 1.25, borderRadius: 1.5 }}>DOB: {patientData.dob}</Box>
+              <Box component="span" sx={{ fontSize: '0.9rem', fontFamily:"playfair",color: '#333', fontWeight: 500, bgcolor: '#F0F0F0', py: 0.5, px: 1.25, borderRadius: 1.5 }}>Blood: {patientData.bloodGroup || "O+"}</Box>
             </Box>
           </Box>
-          <Box sx={{ flexShrink: 0 }}>
+          <Box sx={{ flexShrink: 0, display:'flex', alignItems:'center', gap:1 }}>
             <Box component="span" sx={{ py: 0.5, px: 1.5, borderRadius: 1.5, fontSize: '0.8rem', fontWeight: 600, bgcolor: '#D4EDDA',fontFamily:"playfair", color: '#155724' }}>Active</Box>
+            <Button
+              type="button"
+              size="small"
+              variant="outlined"
+              onClick={(e)=>{ 
+                e.stopPropagation(); 
+                setEditedName(patientData.name || ""); 
+                setEditedPhone(patientData.phone || ""); 
+                setEditedAddress(patientData.address || ""); 
+                setEditedPhotoOffset(patientData?.photoOffset || { x: 0, y: 0 });
+                setEditedPhotoZoom(Number.isFinite(patientData?.photoZoom) ? patientData.photoZoom : 1.6);
+                setDrawerOpen(true); 
+              }}
+            >
+              Edit
+            </Button>
+            <Button
+              type="button"
+              size="small"
+              variant="outlined"
+              onClick={(e)=>{ e.stopPropagation(); downloadVisitingCard(); }}
+            >
+              Download Visiting Card
+            </Button>
           </Box>
         </Box>
 
@@ -634,6 +953,8 @@ function PatientDashboard() {
               <Typography sx={{ fontSize: '0.95rem', color: '#AAA', m: 0 }}>No prescriptions recorded</Typography>
             )}
           </Paper>
+          {/* Profile Information card removed per requirement — controls moved to header */}
+
 <Grid container spacing={3} sx={{ mt: 2 }}>
 
   {/* ===================== */}
@@ -715,7 +1036,7 @@ function PatientDashboard() {
       }}
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2 }}>
-        <FaLink style={{ color: "#3498DB", fontSize: "1.2em" }} />
+        <FaLinkIcon style={{ color: "#3498DB", fontSize: "1.2em" }} />
         <Typography sx={{ fontSize: "1.1rem", fontWeight: 600 }}>
           Medications
         </Typography>
@@ -861,8 +1182,16 @@ function PatientDashboard() {
             {recentVisits.length > 0 ? (
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 {recentVisits.map((visit, idx) => (
-                  <Box key={idx} sx={{ display: 'flex', alignItems: 'flex-start', gap: 2, pl: 1.5, position: 'relative', '&::before': { content: '""', position: 'absolute', left: 0, top: 6, width: 8, height: 8, bgcolor: '#222', borderRadius: '50%' }, '&::after': { content: '""', position: 'absolute', left: 3.5, top: 20, width: 2, height: 'calc(100% - 8px)', bgcolor: '#e5e7eb' } }}>
-                    <Typography sx={{ fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', fontWeight: 500, color: '#222', minWidth: 90 }}>{visit.date}</Typography>
+                 <Box
+  key={idx}
+  sx={{
+    display: "flex",
+    alignItems: "flex-start",
+    gap: 2,
+    pl: 1.5,
+  }}
+>
+ <Typography sx={{ fontFamily: "'Inter', sans-serif", fontSize: '0.9rem', fontWeight: 500, color: '#222', minWidth: 90 }}>{visit.date}</Typography>
                     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
                       <Box component="span" sx={{ display: 'inline-block', fontSize: '0.8rem', py: 0.375, px: 1.25, borderRadius: 1.5, bgcolor: '#D4EDDA', color: '#155724', fontWeight: 600, width: 'fit-content' }}>Follow-up</Box>
                       <Typography sx={{ fontFamily: "'Inter', sans-serif", fontSize: '0.95rem', fontWeight: 400, color: '#333', lineHeight: 1.5 }}>{visit.description}</Typography>
@@ -1135,7 +1464,216 @@ function PatientDashboard() {
     (555) 123-4567
   </Typography>
 </Paper>
+{/* ============================= */}
+{/* Right Side Profile Drawer */}
+{/* ============================= */}
 
+<Drawer
+  anchor="right"
+  open={drawerOpen}
+  onClose={() => setDrawerOpen(false)}
+>
+  <Box sx={{ width: 350, p: 3 }}>
+
+    <Typography variant="h6" sx={{ mb: 3 }}>
+      Edit Profile
+    </Typography>
+
+    {/* Profile Photo */}
+    <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", mb: 3 }}>
+      <Box
+        sx={{
+          width: PREVIEW_CONTAINER,
+          height: PREVIEW_CONTAINER,
+          borderRadius: "50%",
+          overflow: "hidden",
+          position: "relative",
+          border: "1px solid #e5e7eb",
+          mb: 1,
+          bgcolor: "#f8fafc",
+          cursor: isDraggingPhoto ? "grabbing" : "grab",
+        }}
+        onMouseDown={(e) => {
+          setIsDraggingPhoto(true);
+          setDragStartPoint({ x: e.clientX, y: e.clientY });
+          setDragStartOffset({ x: editedPhotoOffset?.x || 0, y: editedPhotoOffset?.y || 0 });
+        }}
+        onMouseMove={(e) => {
+          if (!isDraggingPhoto) return;
+          const dx = e.clientX - dragStartPoint.x;
+          const dy = e.clientY - dragStartPoint.y;
+          let nx = dragStartOffset.x + dx;
+          let ny = dragStartOffset.y + dy;
+          if (nx < -DRAG_BOUND) nx = -DRAG_BOUND;
+          if (nx > DRAG_BOUND) nx = DRAG_BOUND;
+          if (ny < -DRAG_BOUND) ny = -DRAG_BOUND;
+          if (ny > DRAG_BOUND) ny = DRAG_BOUND;
+          setEditedPhotoOffset({ x: nx, y: ny });
+        }}
+        onMouseUp={() => setIsDraggingPhoto(false)}
+        onMouseLeave={() => setIsDraggingPhoto(false)}
+        onWheel={(e) => {
+          e.preventDefault();
+          const delta = e.deltaY > 0 ? -0.05 : 0.05;
+          setEditedPhotoZoom((z) => {
+            let nz = Math.max(1.0, Math.min(2.5, (z || 1.6) + delta));
+            return Number(nz.toFixed(2));
+          });
+        }}
+        onTouchStart={(e) => {
+          const t = e.touches[0];
+          setIsDraggingPhoto(true);
+          setDragStartPoint({ x: t.clientX, y: t.clientY });
+          setDragStartOffset({ x: editedPhotoOffset?.x || 0, y: editedPhotoOffset?.y || 0 });
+        }}
+        onTouchMove={(e) => {
+          if (!isDraggingPhoto) return;
+          const t = e.touches[0];
+          const dx = t.clientX - dragStartPoint.x;
+          const dy = t.clientY - dragStartPoint.y;
+          let nx = dragStartOffset.x + dx;
+          let ny = dragStartOffset.y + dy;
+          if (nx < -DRAG_BOUND) nx = -DRAG_BOUND;
+          if (nx > DRAG_BOUND) nx = DRAG_BOUND;
+          if (ny < -DRAG_BOUND) ny = -DRAG_BOUND;
+          if (ny > DRAG_BOUND) ny = DRAG_BOUND;
+          setEditedPhotoOffset({ x: nx, y: ny });
+        }}
+        onTouchEnd={() => setIsDraggingPhoto(false)}
+      >
+        <Box
+          component="img"
+          src={
+            patientData?.photo ||
+            (patientData?.gender?.toLowerCase() === "male"
+              ? malephoto
+              : femalephoto)
+          }
+          alt="Preview"
+          sx={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            width: PREVIEW_IMG,
+            height: PREVIEW_IMG,
+            transform: `translate(calc(-50% + ${editedPhotoOffset.x || 0}px), calc(-50% + ${editedPhotoOffset.y || 0}px))`,
+            objectFit: "cover",
+          }}
+        />
+      </Box>
+
+      <Button
+        variant="outlined"
+        component="label"
+        sx={{ mt: 1 }}
+      >
+        Upload Photo
+        <input
+          hidden
+          accept="image/*"
+          type="file"
+          onChange={handlePhotoUpload}
+        />
+      </Button>
+      <Typography sx={{ mt: 1, fontSize: 12, color: "#6b7280" }}>
+        Drag to adjust. Use mouse wheel to zoom.
+      </Typography>
+    </Box>
+
+    <TextField
+      fullWidth
+      label="Name"
+      value={editedName}
+      onChange={(e) => setEditedName(e.target.value)}
+      sx={{ mb: 2 }}
+    />
+
+    <TextField
+      fullWidth
+      label="Phone"
+      value={editedPhone}
+      onChange={(e) => setEditedPhone(e.target.value)}
+      sx={{ mb: 2 }}
+    />
+
+    <TextField
+      fullWidth
+      label="Address"
+      value={editedAddress}
+      onChange={(e) => setEditedAddress(e.target.value)}
+      sx={{ mb: 2 }}
+    />
+
+    <TextField
+      fullWidth
+      label="Email"
+      value={patientData?.email ? String(patientData.email) : ""}
+      disabled
+      sx={{ mb: 2 }}
+    />
+
+    <TextField
+      fullWidth
+      label="MRN"
+      value={patientData?.mrn ? String(patientData.mrn) : ""}
+      disabled
+      sx={{ mb: 2 }}
+    />
+
+    <TextField
+      fullWidth
+      label="Blood Group"
+      value={patientData?.bloodGroup ? String(patientData.bloodGroup) : ""}
+      disabled
+      sx={{ mb: 2 }}
+    />
+
+    <TextField
+      fullWidth
+      label="Age"
+      value={patientData?.age != null ? String(patientData.age) : ""}
+      disabled
+      sx={{ mb: 2 }}
+    />
+
+    <TextField
+      fullWidth
+      label="Gender"
+      value={patientData?.gender ? String(patientData.gender) : ""}
+      disabled
+      sx={{ mb: 2 }}
+    />
+
+    <TextField
+      fullWidth
+      label="DOB"
+      value={patientData?.dob ? String(patientData.dob) : ""}
+      disabled
+      sx={{ mb: 3 }}
+    />
+
+    <Button
+      fullWidth
+      variant="contained"
+      sx={{ bgcolor: "#7C6FA8", mb: 2 }}
+      onClick={() => {
+        handleProfileSave();
+        setDrawerOpen(false);
+      }}
+    >
+      Save Changes
+    </Button>
+
+    <Button
+      fullWidth
+      variant="outlined"
+      onClick={() => setDrawerOpen(false)}
+    >
+      Cancel
+    </Button>
+
+  </Box>
+</Drawer>
         </Box>
       </Box>
     </Box>

@@ -4,6 +4,7 @@ import { FaHeartbeat, FaSignOutAlt, FaCalendarAlt, FaArrowLeft } from 'react-ico
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
+import { useState } from 'react'
 import Grid from '@mui/material/Grid'
 
 const patients = [

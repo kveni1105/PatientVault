@@ -11,57 +11,34 @@ import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import Grid from "@mui/material/Grid";
 import LinearProgress from "@mui/material/LinearProgress";
+import { useParams } from "react-router-dom";
 
 function PatientImmunizations() {
   const [patientData, setPatientData] = useState(null);
-  const [immunizations, setImmunizations] = useState([]);
+  const { patientId } = useParams()
 
-  /* -----------------------------
-     LOAD PATIENT DATA
-  ----------------------------- */
-  useEffect(() => {
-    const storedPatient = localStorage.getItem("currentPatient");
+const [vaccines, setVaccines] = useState([])
 
-    if (storedPatient) {
-      const patient = JSON.parse(storedPatient);
-      setPatientData(patient);
+useEffect(() => {
+  const storedPatient = localStorage.getItem("currentPatient");
 
-      let storedImmunizations = JSON.parse(
-        localStorage.getItem(`patient_${patient.id}_immunizations`) || "[]"
-      );
+  if (storedPatient) {
+    const patient = JSON.parse(storedPatient);
+    setPatientData(patient);
 
-      if (storedImmunizations.length === 0) {
-        storedImmunizations = [
-          {
-            name: "COVID-19 Booster",
-            provider: "CVS Pharmacy",
-            lotNumber: "EK5730",
-            date: "2023-12-01",
-          },
-          {
-            name: "Influenza",
-            provider: "HealthCare Clinic",
-            lotNumber: "FL2468",
-            date: "2023-10-15",
-          },
-          {
-            name: "Tdap",
-            provider: "HealthCare Clinic",
-            lotNumber: "TD1245",
-            date: "2023-01-10",
-          },
-        ];
+    const key = `patient_${patient.id}_clinical_records`;
+    const records = JSON.parse(localStorage.getItem(key) || "[]");
 
-        localStorage.setItem(
-          `patient_${patient.id}_immunizations`,
-          JSON.stringify(storedImmunizations)
-        );
-      }
+    const vaccinationRecords = records
+      .filter(record => record.type === "vaccination")
+      .sort((a, b) => new Date(b.date) - new Date(a.date));
 
-      storedImmunizations.sort((a, b) => new Date(b.date) - new Date(a.date));
-      setImmunizations(storedImmunizations);
-    }
-  }, []);
+    setVaccines(vaccinationRecords);
+  }
+}, []);
+
+
+
 
   /* -----------------------------
      PATIENT PHOTO DEFAULTS
@@ -111,9 +88,9 @@ function PatientImmunizations() {
   /* -----------------------------
      SUMMARY VALUES
   ----------------------------- */
-  const totalVaccines = immunizations.length;
+  const totalVaccines = vaccines.length;
   const lastVaccineDate =
-    immunizations.length > 0 ? formatDate(immunizations[0].date) : "N/A";
+    vaccines.length > 0 ? formatDate(vaccines[0].date) : "N/A";
 
   // Vaccine progress (example goal = 10 vaccines)
   const goal = 10;
@@ -355,41 +332,43 @@ function PatientImmunizations() {
           {/* RIGHT IMMUNIZATION LIST */}
           <Grid item xs={12} md={8}>
             <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              {immunizations.map((imm, idx) => (
-                <Paper
-                  key={idx}
-                  sx={{
-                    bgcolor: "#fff",
-                    borderRadius: 3,
-                    p: 3,
-                    border:'1px solid #7C6FA8',
-                    boxShadow: "0 3px 10px rgba(0,0,0,0.08)",
-                    transition: "0.2s",
-                    "&:hover": {
-                      transform: "translateY(-3px)",
-                      boxShadow: "0 6px 16px rgba(124,111,168,0.25)",
-                    },
-                  }}
-                >
-                  <Typography
-                    sx={{ color: "#6A3597", fontWeight: 600, mb: 1 }}
-                  >
-                    {formatDate(imm.date)}
-                  </Typography>
+             {vaccines.length === 0 && (
+  <Typography color="#6b7280">
+    No immunization records found.
+  </Typography>
+)}
 
-                  <Typography sx={{ fontWeight: 700, fontSize: "1.15rem" }}>
-                    {imm.name}
-                  </Typography>
+{vaccines.map((vaccine) => (
+  <Paper
+    key={vaccine.id}
+    sx={{
+      bgcolor: "#fff",
+      borderRadius: 3,
+      p: 3,
+      border: "1px solid #7C6FA8",
+      boxShadow: "0 3px 10px rgba(0,0,0,0.08)",
+      transition: "0.2s",
+      "&:hover": {
+        transform: "translateY(-3px)",
+        boxShadow: "0 6px 16px rgba(124,111,168,0.25)",
+      },
+    }}
+  >
+    <Typography sx={{ color: "#6A3597", fontWeight: 600, mb: 1 }}>
+      {formatDate(vaccine.date)}
+    </Typography>
 
-                  <Typography sx={{ color: "#555" }}>{imm.provider}</Typography>
+    <Typography sx={{ fontWeight: 700, fontSize: "1.15rem" }}>
+      {vaccine.title}
+    </Typography>
 
-                  {imm.lotNumber && (
-                    <Typography sx={{ fontSize: "0.9rem", color: "#777" }}>
-                      Lot: {imm.lotNumber}
-                    </Typography>
-                  )}
-                </Paper>
-              ))}
+    {vaccine.data.notes && (
+      <Typography sx={{ color: "#555" }}>
+        {vaccine.data.notes}
+      </Typography>
+    )}
+  </Paper>
+))}
             </Box>
           </Grid>
         </Grid>
